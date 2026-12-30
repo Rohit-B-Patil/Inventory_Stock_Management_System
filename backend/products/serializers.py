@@ -3,6 +3,13 @@ from .models import Product
 
 
 class ProductSerializer(serializers.ModelSerializer):
+    
+    def validate_name(self, value):
+        if not value.strip():
+            raise serializers.ValidationError(
+                    "Product name cannot be empty."
+                )
+        return value.strip()
 
     def validate_sku(self, value):
         queryset = Product.objects.filter(sku__iexact=value)
