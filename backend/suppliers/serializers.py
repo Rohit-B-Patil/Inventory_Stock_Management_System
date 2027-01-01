@@ -1,4 +1,3 @@
-
 from rest_framework import serializers
 
 from .models import Supplier
@@ -7,6 +6,13 @@ from .models import Supplier
 class SupplierSerializer(serializers.ModelSerializer):
 
     def validate_name(self, value):
+        value = value.strip()
+
+        if not value:
+            raise serializers.ValidationError(
+                "Supplier name cannot be empty."
+            )
+
         queryset = Supplier.objects.filter(name__iexact=value)
 
         if self.instance:

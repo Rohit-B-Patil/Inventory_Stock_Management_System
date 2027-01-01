@@ -7,6 +7,13 @@ from .models import Category
 class CategorySerializer(serializers.ModelSerializer):
 
     def validate_name(self, value):
+        value = value.strip()
+
+        if not value:
+            raise serializers.ValidationError(
+            "Category name cannot be empty."
+            )
+
         queryset = Category.objects.filter(name__iexact=value)
 
         if self.instance:
@@ -14,7 +21,7 @@ class CategorySerializer(serializers.ModelSerializer):
 
         if queryset.exists():
             raise serializers.ValidationError(
-                "A category with this name already exists."
+            "A category with this name already exists."
             )
 
         return value

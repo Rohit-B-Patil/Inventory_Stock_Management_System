@@ -15,4 +15,8 @@ urlpatterns = [
 
     # Stock Movement API
     path("api/", include("stock.urls")),
+    
+    path("api/categories/", include("categories.urls")),
+    
+    path("api/suppliers/", include("suppliers.urls")),
 ]

@@ -9,6 +9,22 @@ class ProductHasStockMovements(APIException):
         "it has stock movement records."
     )
     default_code = "product_has_stock_movements"
+    
+class CategoryHasProducts(APIException):
+    status_code = 409
+    default_detail = (
+        "This category cannot be deleted because "
+        "it is associated with existing products."
+    )
+    default_code = "category_has_products"
+    
+class SupplierHasProducts(APIException):
+    status_code = 409
+    default_detail = (
+        "This supplier cannot be deleted because "
+        "it is associated with existing products."
+    )
+    default_code = "supplier_has_products"
 
 
 def custom_exception_handler(exc, context):
